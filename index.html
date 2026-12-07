@@ -3,152 +3,294 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#09090d">
+<meta name="theme-color" content="#121016">
 <title>SONYBOTS — XatSpace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
- --bg:#08090d;--panel:#101117;--panel2:#14151d;--red:#ef2638;
- --red2:#ff5968;--white:#f5f5f7;--muted:#8d909b;--stroke:rgba(239,38,56,.25);
+  --ink:#f7f2f4;
+  --mute:rgba(247,242,244,.68);
+  --faint:rgba(247,242,244,.48);
+  --line:rgba(247,242,244,.14);
+  --sheet:rgba(26,22,32,.88);
+  --signal:#B91C1C;
+  --signal-rgb:185,28,28;
+  --wire:#0F766E;
+  --wire-rgb:15,118,110;
+  --bg1:#1a0f14;
+  --bg2:#121016;
+  --bg3:#0f1c1a;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- margin:0;padding:28px 14px;min-height:100vh;color:var(--white);
- background:
-  radial-gradient(ellipse at 50% -10%,rgba(239,38,56,.19),transparent 48%),
-  radial-gradient(circle at 10% 80%,rgba(239,38,56,.05),transparent 28%),var(--bg);
- font-family:Inter,Arial,Helvetica,sans-serif;
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:Sora,system-ui,sans-serif;line-height:1.5;
+  background:
+    radial-gradient(720px 420px at 100% 0%, rgba(var(--signal-rgb),.36), transparent 60%),
+    radial-gradient(560px 380px at 0% 100%, rgba(var(--wire-rgb),.24), transparent 58%),
+    linear-gradient(145deg, var(--bg1) 0%, var(--bg2) 48%, var(--bg3) 100%);
+  background-attachment:fixed;
 }
 a{color:inherit;text-decoration:none}
-.page{width:min(760px,100%);margin:auto}
-.frame{
- border:1px solid var(--stroke);background:rgba(13,14,19,.96);
- box-shadow:0 20px 70px #0009,0 0 38px #ef263812;overflow:hidden;position:relative;
+.page{width:min(780px,100%);margin:0 auto;padding:22px 14px 28px}
+.shell{
+  position:relative;overflow:hidden;border-radius:24px;
+  border:1px solid color-mix(in srgb, var(--signal) 28%, transparent);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.04), transparent 28%),
+    var(--sheet);
+  box-shadow:0 24px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(14px);
+  animation:rise .55s ease both;
 }
-.frame:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;
- background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px);mask-image:linear-gradient(to bottom,transparent,#000 20%,transparent 90%)}
-.topbar{height:36px;background:#0c0d12;border-bottom:1px solid var(--stroke);display:flex;align-items:center;justify-content:space-between;padding:0 17px;font:9px "Courier New",monospace;letter-spacing:1.6px;color:#a7a8b1}
-.lights{display:flex;gap:6px}.lights i{width:6px;height:6px;border-radius:50%;background:#343640}.lights i:first-child{background:var(--red);box-shadow:0 0 8px var(--red)}
-.topbar b{color:var(--red2);font-weight:700}
-.hero{padding:38px 30px 30px;text-align:center;position:relative;border-bottom:1px solid var(--stroke);background:linear-gradient(135deg,#171016,#101117 58%,#0d1017)}
-.hero:after{content:"";position:absolute;left:12%;right:12%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:0 0 13px var(--red)}
-.brand-logo{width:min(100%,560px);margin:0 auto 17px}
-.brand-logo img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;filter:drop-shadow(0 0 18px #ef26382b);}
-.kicker{font:10px "Courier New",monospace;letter-spacing:4px;color:var(--red2)}
-h1{font-size:clamp(36px,8vw,58px);letter-spacing:5px;line-height:1;margin:12px 0 9px;font-weight:900}
-h1 span{color:var(--red);text-shadow:0 0 22px #ef26385c}
-.subtitle{font:11px "Courier New",monospace;letter-spacing:2px;color:#a5a6af}
-.status{display:inline-flex;align-items:center;gap:8px;margin-top:21px;padding:8px 13px;border:1px solid #ef26385c;background:#ef263810;color:#ff8a94;font:9px "Courier New",monospace;letter-spacing:1.7px}
-.pulse{width:6px;height:6px;background:#ff3c4d;border-radius:50%;box-shadow:0 0 10px #ff3c4d;animation:pulse 1.5s infinite}
-@keyframes pulse{50%{opacity:.3}}
-.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px 16px;background:#0c0d12;border-bottom:1px solid var(--stroke)}
-.nav a{padding:9px 13px;border:1px solid #ffffff13;color:#b8bac3;font:9px "Courier New",monospace;letter-spacing:1.3px;transition:.2s}
-.nav a:hover{border-color:var(--red);color:white;background:#ef263816}
-.content{padding:22px}
-.section{border:1px solid #ffffff12;background:linear-gradient(145deg,#12141b,#0e0f15);margin-bottom:13px}
-.section-head{padding:13px 16px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.section-head h2{font: bold 11px "Courier New",monospace;letter-spacing:2px;margin:0;color:#f4f4f6}
-.section-head h2:before{content:"/ ";color:var(--red)}
-.section-head small{font:8px "Courier New",monospace;letter-spacing:1px;color:#777b88}
-.section-body{padding:17px}
-.about{font-size:13px;line-height:1.8;color:#aeb0ba;margin:0}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.metric{padding:14px 10px;text-align:center;border:1px solid #ef26382a;background:#ef263808}
-.metric strong{display:block;font-size:17px;color:#ff6471;margin-bottom:6px}
-.metric span{font:8px "Courier New",monospace;color:#9295a0;letter-spacing:1px}
-.features{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.feature{padding:13px;border:1px solid #ffffff12;background:#0b0d13;display:flex;gap:11px;align-items:flex-start}
-.feature-icon{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;background:#ef263817;border:1px solid #ef26383d;color:#ff6875;font-size:13px}
-.feature b{display:block;font-size:11px;margin:1px 0 5px;color:#f0f0f2}
-.feature small{display:block;color:#9295a0;font-size:10px;line-height:1.5}
-.price-area{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px;background:linear-gradient(100deg,#ef26381b,#ef263804);border:1px solid #ef26384a}
-.price-label{font:9px "Courier New",monospace;color:#a2a3ad;letter-spacing:2px}
-.price{font-size:32px;font-weight:900;margin-top:5px}
-.price em{font-style:normal;color:var(--red2);font: bold 12px "Courier New",monospace;letter-spacing:1px}
-.cta{display:inline-block;background:var(--red);color:#fff;padding:12px 16px;font: bold 9px "Courier New",monospace;letter-spacing:1.3px;box-shadow:0 0 17px #ef26382c;transition:.2s}
-.cta:hover{background:#ff4051;transform:translateY(-1px);box-shadow:0 0 23px #ef26385c}
-.links{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
-.secondary{display:inline-block;padding:10px 13px;border:1px solid #ffffff1c;color:#b9bbc4;font:9px "Courier New",monospace;letter-spacing:1px}
-.secondary:hover{border-color:var(--red);color:#fff}
-.foot{padding:17px 22px;text-align:center;border-top:1px solid var(--stroke);background:#0b0c11;color:#737783;font:8px "Courier New",monospace;letter-spacing:1.7px;line-height:2}
-.foot b{color:var(--red2)}
-@media(max-width:560px){
- body{padding:10px 7px}.hero{padding:24px 12px 25px}.brand-logo{max-width:100%}.brand-logo img{max-height:260px}.content{padding:13px}
- .metrics{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr}
- .price-area{align-items:flex-start;flex-direction:column}.cta{width:100%;text-align:center}
- .nav{gap:6px}.nav a{padding:8px 9px;font-size:8px}
+.shell::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:linear-gradient(90deg, var(--signal), var(--wire));
+}
+.aurora{
+  position:absolute;inset:-20%;pointer-events:none;z-index:0;opacity:.45;
+  background:conic-gradient(from 200deg at 70% 20%, rgba(var(--signal-rgb),.16), transparent 30%, rgba(var(--wire-rgb),.12), transparent 65%, rgba(var(--signal-rgb),.1));
+  filter:blur(42px);animation:spin 18s linear infinite;
+}
+.grid{
+  position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.18;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse at 50% 20%, #000 12%, transparent 72%);
+}
+.inner{position:relative;z-index:1}
+
+.hero{
+  padding:34px 28px 26px;text-align:center;
+  border-bottom:1px solid var(--line);
+}
+.logo{
+  width:min(100%,420px);margin:0 auto 18px;
+  filter:drop-shadow(0 10px 28px rgba(var(--signal-rgb),.35));
+  animation:rise .7s .05s ease both;
+}
+.logo img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(247,242,244,.62);
+  animation:rise .7s .1s ease both;
+}
+.kicker::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:#2dd4bf;
+  box-shadow:0 0 0 3px color-mix(in srgb, #2dd4bf 18%, transparent);
+  animation:ping 1.6s ease-out infinite;
+}
+.brand{
+  margin:0 0 10px;font-weight:800;letter-spacing:-.06em;line-height:.9;
+  font-size:clamp(2.6rem,10vw,4.4rem);
+  background:linear-gradient(105deg, #fff 18%, var(--signal) 48%, #fff 78%);
+  background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:rise .75s .12s ease both, shimmer 4s 1s ease-in-out infinite;
+}
+.lead{
+  margin:0 auto 18px;max-width:34ch;color:var(--mute);font-size:.98rem;
+  animation:rise .8s .16s ease both;
+}
+.lead b{color:#fda4af;font-weight:700}
+.tagrow{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  margin:0 0 8px;animation:rise .85s .2s ease both;
+}
+.tag{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);padding:7px 10px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+}
+
+.nav{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:8px;
+  padding:14px 16px;border-bottom:1px solid var(--line);
+}
+.nav a{
+  font-size:.78rem;font-weight:700;color:var(--faint);
+  padding:8px 12px;border-radius:12px;border:1px solid transparent;
+  transition:color .2s, border-color .2s, background .2s, transform .2s;
+}
+.nav a:hover{color:#fff;border-color:rgba(var(--signal-rgb),.4);background:rgba(var(--signal-rgb),.1);transform:translateY(-1px)}
+
+.content{padding:18px 18px 8px}
+.section{
+  margin:0 0 12px;padding:18px 16px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);
+}
+.section h2{
+  margin:0 0 6px;font-size:1.05rem;font-weight:800;letter-spacing:-.03em;
+}
+.section h2 span{color:#fda4af}
+.section p{margin:0;color:var(--mute);font-size:.92rem;max-width:52ch}
+
+.metrics{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;
+}
+.metric{
+  text-align:center;padding:12px 8px;border-radius:14px;
+  border:1px solid rgba(var(--signal-rgb),.28);
+  background:rgba(var(--signal-rgb),.08);
+}
+.metric strong{
+  display:block;font-size:.95rem;font-weight:800;color:#fecdd3;margin-bottom:4px;
+}
+.metric span{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+}
+
+.features{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.feature{
+  display:flex;gap:10px;align-items:flex-start;padding:12px;
+  border-radius:14px;border:1px solid var(--line);background:rgba(8,6,12,.35);
+}
+.feature i{
+  flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(var(--signal-rgb),.12);color:#fda4af;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-style:normal;font-weight:700;font-size:.85rem;
+}
+.feature b{display:block;font-size:.82rem;margin:0 0 3px}
+.feature small{display:block;color:var(--faint);font-size:.78rem;line-height:1.45}
+
+.access{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-top:14px;padding:16px;border-radius:16px;
+  border:1px solid rgba(var(--signal-rgb),.4);
+  background:linear-gradient(105deg, rgba(var(--signal-rgb),.22), rgba(var(--wire-rgb),.12));
+}
+.price-label{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+}
+.price{font-size:1.8rem;font-weight:800;letter-spacing:-.04em;margin-top:2px}
+.price em{font-style:normal;font-size:.85rem;color:#fda4af;margin-left:4px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:0 18px;border-radius:14px;font-weight:800;font-size:.9rem;
+  background:var(--signal);color:#fff!important;
+  box-shadow:0 14px 34px rgba(var(--signal-rgb),.35);
+  transition:transform .2s, filter .2s, box-shadow .2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 18px 40px rgba(var(--signal-rgb),.42)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn-ghost{
+  display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;
+  border:1px solid var(--line);color:var(--mute);font-size:.82rem;font-weight:700;
+  background:rgba(255,255,255,.03);transition:border-color .2s, color .2s, transform .2s;
+}
+.btn-ghost:hover{border-color:rgba(var(--wire-rgb),.55);color:#fff;transform:translateY(-1px)}
+
+.foot{
+  padding:16px 18px 20px;text-align:center;border-top:1px solid var(--line);
+  color:var(--faint);font-size:.72rem;
+}
+.foot b{color:#fda4af}
+
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%,100%{background-position:0% center}50%{background-position:100% center}}
+@keyframes ping{
+  0%{box-shadow:0 0 0 0 rgba(45,212,191,.45)}
+  70%{box-shadow:0 0 0 10px rgba(45,212,191,0)}
+  100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}
+}
+
+@media (max-width:560px){
+  .page{padding:12px 8px 18px}
+  .hero{padding:26px 16px 22px}
+  .logo img{max-height:220px}
+  .content{padding:14px 12px 6px}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .features{grid-template-columns:1fr}
+  .access{flex-direction:column;align-items:stretch}
+  .btn{width:100%}
 }
 </style>
 </head>
 <body>
 <main class="page">
-<div class="frame">
- <div class="topbar">
-  <div class="lights"><i></i><i></i><i></i></div>
-  <span>SONYBOTS <b>// CONTROL CENTER</b></span>
-  <span>V.01</span>
- </div>
+  <div class="shell">
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="grid" aria-hidden="true"></div>
+    <div class="inner">
+      <header class="hero">
+        <div class="logo">
+          <img src="sonybots_logo.png" alt="SONYBOTS">
+        </div>
+        <div class="kicker">Plataforma online</div>
+        <h1 class="brand">SONYBOTS</h1>
+        <p class="lead">Bots, comandos e automação para xat — o mesmo painel de <b>sonybots.com</b>.</p>
+        <div class="tagrow">
+          <span class="tag">Bots</span>
+          <span class="tag">Automação</span>
+          <span class="tag">Comandos</span>
+          <span class="tag">Suporte</span>
+        </div>
+      </header>
 
- <header class="hero">
-  <div class="brand-logo"><img src="sonybots_logo.png" alt="SONYBOTS — Bots, Automação, Comandos e Suporte"></div>
-  <div class="kicker">NEXT LEVEL AUTOMATION</div>
-  <div class="subtitle">BOTS · AUTOMAÇÃO · COMANDOS · SUPORTE</div>
-  <div class="status"><i class="pulse"></i> PLATFORM STATUS: ONLINE</div>
- </header>
+      <nav class="nav" aria-label="Seções">
+        <a href="#sobre">Sobre</a>
+        <a href="#painel">Painel</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#acesso">Acesso</a>
+      </nav>
 
- <nav class="nav">
-  <a href="#about">ABOUT</a><a href="#system">SYSTEM</a><a href="#features">FEATURES</a><a href="#access">ACCESS</a>
- </nav>
+      <div class="content">
+        <section class="section" id="sobre">
+          <h2>Quem somos <span>SONYBOTS</span></h2>
+          <p>Plataforma feita para facilitar o gerenciamento do seu bot no xat: painel moderno, comandos, automação e suporte em um só lugar.</p>
+        </section>
 
- <div class="content">
-  <section class="section" id="about">
-   <div class="section-head"><h2>WHO WE ARE</h2><small>01 / INTRODUCTION</small></div>
-   <div class="section-body">
-    <p class="about">Bem-vindo ao <b style="color:#ff6471">SONYBOTS</b>. Uma plataforma dedicada a bots, comandos e automação para xat. Tecnologia, praticidade e ferramentas reunidas em uma experiência criada para facilitar o gerenciamento do seu bot.</p>
-   </div>
-  </section>
+        <section class="section" id="painel">
+          <h2>Visão rápida</h2>
+          <div class="metrics">
+            <div class="metric"><strong>ONLINE</strong><span>Status</span></div>
+            <div class="metric"><strong>350</strong><span>Xats</span></div>
+            <div class="metric"><strong>BOT</strong><span>Plataforma</span></div>
+            <div class="metric"><strong>24/7</strong><span>Acesso</span></div>
+          </div>
+        </section>
 
-  <section class="section" id="system">
-   <div class="section-head"><h2>SYSTEM OVERVIEW</h2><small>02 / LIVE PANEL</small></div>
-   <div class="section-body">
-    <div class="metrics">
-     <div class="metric"><strong>ONLINE</strong><span>STATUS</span></div>
-     <div class="metric"><strong>350</strong><span>PRICE / XATS</span></div>
-     <div class="metric"><strong>BOT</strong><span>PLATFORM</span></div>
-     <div class="metric"><strong>24/7</strong><span>ACCESS</span></div>
+        <section class="section" id="recursos">
+          <h2>Recursos</h2>
+          <div class="features">
+            <div class="feature"><i>B</i><div><b>Gestão de bots</b><small>Administre e configure com clareza.</small></div></div>
+            <div class="feature"><i>C</i><div><b>Comandos</b><small>Ferramentas prontas para a sala.</small></div></div>
+            <div class="feature"><i>A</i><div><b>Automação</b><small>Menos trabalho manual no dia a dia.</small></div></div>
+            <div class="feature"><i>P</i><div><b>Painel</b><small>Controle central no sonybots.com.</small></div></div>
+          </div>
+        </section>
+
+        <section class="section" id="acesso">
+          <h2>Entrar na plataforma</h2>
+          <div class="access">
+            <div>
+              <div class="price-label">Acesso</div>
+              <div class="price">350<em>xats</em></div>
+            </div>
+            <a class="btn" href="https://sonybots.com/" target="_blank" rel="noopener">Abrir sonybots.com</a>
+          </div>
+          <div class="links">
+            <a class="btn-ghost" href="https://sonybots.com/user/login" target="_blank" rel="noopener">Entrar no painel</a>
+            <a class="btn-ghost" href="https://xat.com/botsony" target="_blank" rel="noopener">Chat botsony</a>
+          </div>
+        </section>
+      </div>
+
+      <footer class="foot"><b>SONYBOTS</b> · bots · automação · comandos · suporte</footer>
     </div>
-   </div>
-  </section>
-
-  <section class="section" id="features">
-   <div class="section-head"><h2>CORE FEATURES</h2><small>03 / CAPABILITIES</small></div>
-   <div class="section-body">
-    <div class="features">
-     <div class="feature"><div class="feature-icon">⌘</div><div><b>BOT MANAGEMENT</b><small>Ferramentas para administrar seu bot.</small></div></div>
-     <div class="feature"><div class="feature-icon">›_</div><div><b>COMMANDS</b><small>Comandos e recursos para xat.</small></div></div>
-     <div class="feature"><div class="feature-icon">ϟ</div><div><b>AUTOMATION</b><small>Automação para facilitar tarefas.</small></div></div>
-     <div class="feature"><div class="feature-icon">⚙</div><div><b>CONTROL PANEL</b><small>Configurações e gerenciamento.</small></div></div>
-    </div>
-   </div>
-  </section>
-
-  <section class="section" id="access">
-   <div class="section-head"><h2>GET ACCESS</h2><small>04 / JOIN SONYBOTS</small></div>
-   <div class="section-body">
-    <div class="price-area">
-     <div><div class="price-label">ACCESS PRICE</div><div class="price">350 <em>XATS</em></div></div>
-     <a class="cta" href="https://sonybots.com/" target="_blank" rel="noopener">ACCESS PLATFORM ↗</a>
-    </div>
-    <div class="links">
-     <a class="secondary" href="https://sonybots.com/" target="_blank" rel="noopener">OFFICIAL WEBSITE ↗</a>
-     <a class="secondary" href="https://xat.com/botsony" target="_blank" rel="noopener">XAT CHAT ↗</a>
-    </div>
-   </div>
-  </section>
- </div>
-
- <footer class="foot"><b>SONYBOTS</b> — ADVANCED BOT SYSTEM<br>DESIGNED FOR THE XAT COMMUNITY</footer>
-</div>
+  </div>
 </main>
 </body>
 </html>
