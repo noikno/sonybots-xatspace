@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>SONYBOTS — XatSpace</title>
+<style>
+:root{
+ --bg:#08090d;--panel:#101117;--panel2:#14151d;--red:#ef2638;
+ --red2:#ff5968;--white:#f5f5f7;--muted:#8d909b;--stroke:rgba(239,38,56,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;padding:28px 14px;min-height:100vh;color:var(--white);
+ background:
+  radial-gradient(ellipse at 50% -10%,rgba(239,38,56,.19),transparent 48%),
+  radial-gradient(circle at 10% 80%,rgba(239,38,56,.05),transparent 28%),var(--bg);
+ font-family:Inter,Arial,Helvetica,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+.page{width:min(760px,100%);margin:auto}
+.frame{
+ border:1px solid var(--stroke);background:rgba(13,14,19,.96);
+ box-shadow:0 20px 70px #0009,0 0 38px #ef263812;overflow:hidden;position:relative;
+}
+.frame:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;
+ background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px);mask-image:linear-gradient(to bottom,transparent,#000 20%,transparent 90%)}
+.topbar{height:36px;background:#0c0d12;border-bottom:1px solid var(--stroke);display:flex;align-items:center;justify-content:space-between;padding:0 17px;font:9px "Courier New",monospace;letter-spacing:1.6px;color:#a7a8b1}
+.lights{display:flex;gap:6px}.lights i{width:6px;height:6px;border-radius:50%;background:#343640}.lights i:first-child{background:var(--red);box-shadow:0 0 8px var(--red)}
+.topbar b{color:var(--red2);font-weight:700}
+.hero{padding:38px 30px 30px;text-align:center;position:relative;border-bottom:1px solid var(--stroke);background:linear-gradient(135deg,#171016,#101117 58%,#0d1017)}
+.hero:after{content:"";position:absolute;left:12%;right:12%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:0 0 13px var(--red)}
+.brand-logo{width:min(100%,560px);margin:0 auto 17px}
+.brand-logo img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;filter:drop-shadow(0 0 18px #ef26382b);}
+.kicker{font:10px "Courier New",monospace;letter-spacing:4px;color:var(--red2)}
+h1{font-size:clamp(36px,8vw,58px);letter-spacing:5px;line-height:1;margin:12px 0 9px;font-weight:900}
+h1 span{color:var(--red);text-shadow:0 0 22px #ef26385c}
+.subtitle{font:11px "Courier New",monospace;letter-spacing:2px;color:#a5a6af}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:21px;padding:8px 13px;border:1px solid #ef26385c;background:#ef263810;color:#ff8a94;font:9px "Courier New",monospace;letter-spacing:1.7px}
+.pulse{width:6px;height:6px;background:#ff3c4d;border-radius:50%;box-shadow:0 0 10px #ff3c4d;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px 16px;background:#0c0d12;border-bottom:1px solid var(--stroke)}
+.nav a{padding:9px 13px;border:1px solid #ffffff13;color:#b8bac3;font:9px "Courier New",monospace;letter-spacing:1.3px;transition:.2s}
+.nav a:hover{border-color:var(--red);color:white;background:#ef263816}
+.content{padding:22px}
+.section{border:1px solid #ffffff12;background:linear-gradient(145deg,#12141b,#0e0f15);margin-bottom:13px}
+.section-head{padding:13px 16px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.section-head h2{font: bold 11px "Courier New",monospace;letter-spacing:2px;margin:0;color:#f4f4f6}
+.section-head h2:before{content:"/ ";color:var(--red)}
+.section-head small{font:8px "Courier New",monospace;letter-spacing:1px;color:#777b88}
+.section-body{padding:17px}
+.about{font-size:13px;line-height:1.8;color:#aeb0ba;margin:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.metric{padding:14px 10px;text-align:center;border:1px solid #ef26382a;background:#ef263808}
+.metric strong{display:block;font-size:17px;color:#ff6471;margin-bottom:6px}
+.metric span{font:8px "Courier New",monospace;color:#9295a0;letter-spacing:1px}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.feature{padding:13px;border:1px solid #ffffff12;background:#0b0d13;display:flex;gap:11px;align-items:flex-start}
+.feature-icon{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;background:#ef263817;border:1px solid #ef26383d;color:#ff6875;font-size:13px}
+.feature b{display:block;font-size:11px;margin:1px 0 5px;color:#f0f0f2}
+.feature small{display:block;color:#9295a0;font-size:10px;line-height:1.5}
+.price-area{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px;background:linear-gradient(100deg,#ef26381b,#ef263804);border:1px solid #ef26384a}
+.price-label{font:9px "Courier New",monospace;color:#a2a3ad;letter-spacing:2px}
+.price{font-size:32px;font-weight:900;margin-top:5px}
+.price em{font-style:normal;color:var(--red2);font: bold 12px "Courier New",monospace;letter-spacing:1px}
+.cta{display:inline-block;background:var(--red);color:#fff;padding:12px 16px;font: bold 9px "Courier New",monospace;letter-spacing:1.3px;box-shadow:0 0 17px #ef26382c;transition:.2s}
+.cta:hover{background:#ff4051;transform:translateY(-1px);box-shadow:0 0 23px #ef26385c}
+.links{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.secondary{display:inline-block;padding:10px 13px;border:1px solid #ffffff1c;color:#b9bbc4;font:9px "Courier New",monospace;letter-spacing:1px}
+.secondary:hover{border-color:var(--red);color:#fff}
+.foot{padding:17px 22px;text-align:center;border-top:1px solid var(--stroke);background:#0b0c11;color:#737783;font:8px "Courier New",monospace;letter-spacing:1.7px;line-height:2}
+.foot b{color:var(--red2)}
+@media(max-width:560px){
+ body{padding:10px 7px}.hero{padding:24px 12px 25px}.brand-logo{max-width:100%}.brand-logo img{max-height:260px}.content{padding:13px}
+ .metrics{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr}
+ .price-area{align-items:flex-start;flex-direction:column}.cta{width:100%;text-align:center}
+ .nav{gap:6px}.nav a{padding:8px 9px;font-size:8px}
+}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="frame">
+ <div class="topbar">
+  <div class="lights"><i></i><i></i><i></i></div>
+  <span>SONYBOTS <b>// CONTROL CENTER</b></span>
+  <span>V.01</span>
+ </div>
+
+ <header class="hero">
+  <div class="brand-logo"><img src="sonybots_logo.png" alt="SONYBOTS — Bots, Automação, Comandos e Suporte"></div>
+  <div class="kicker">NEXT LEVEL AUTOMATION</div>
+  <div class="subtitle">BOTS · AUTOMAÇÃO · COMANDOS · SUPORTE</div>
+  <div class="status"><i class="pulse"></i> PLATFORM STATUS: ONLINE</div>
+ </header>
+
+ <nav class="nav">
+  <a href="#about">ABOUT</a><a href="#system">SYSTEM</a><a href="#features">FEATURES</a><a href="#access">ACCESS</a>
+ </nav>
+
+ <div class="content">
+  <section class="section" id="about">
+   <div class="section-head"><h2>WHO WE ARE</h2><small>01 / INTRODUCTION</small></div>
+   <div class="section-body">
+    <p class="about">Bem-vindo ao <b style="color:#ff6471">SONYBOTS</b>. Uma plataforma dedicada a bots, comandos e automação para xat. Tecnologia, praticidade e ferramentas reunidas em uma experiência criada para facilitar o gerenciamento do seu bot.</p>
+   </div>
+  </section>
+
+  <section class="section" id="system">
+   <div class="section-head"><h2>SYSTEM OVERVIEW</h2><small>02 / LIVE PANEL</small></div>
+   <div class="section-body">
+    <div class="metrics">
+     <div class="metric"><strong>ONLINE</strong><span>STATUS</span></div>
+     <div class="metric"><strong>350</strong><span>PRICE / XATS</span></div>
+     <div class="metric"><strong>BOT</strong><span>PLATFORM</span></div>
+     <div class="metric"><strong>24/7</strong><span>ACCESS</span></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="section" id="features">
+   <div class="section-head"><h2>CORE FEATURES</h2><small>03 / CAPABILITIES</small></div>
+   <div class="section-body">
+    <div class="features">
+     <div class="feature"><div class="feature-icon">⌘</div><div><b>BOT MANAGEMENT</b><small>Ferramentas para administrar seu bot.</small></div></div>
+     <div class="feature"><div class="feature-icon">›_</div><div><b>COMMANDS</b><small>Comandos e recursos para xat.</small></div></div>
+     <div class="feature"><div class="feature-icon">ϟ</div><div><b>AUTOMATION</b><small>Automação para facilitar tarefas.</small></div></div>
+     <div class="feature"><div class="feature-icon">⚙</div><div><b>CONTROL PANEL</b><small>Configurações e gerenciamento.</small></div></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="section" id="access">
+   <div class="section-head"><h2>GET ACCESS</h2><small>04 / JOIN SONYBOTS</small></div>
+   <div class="section-body">
+    <div class="price-area">
+     <div><div class="price-label">ACCESS PRICE</div><div class="price">350 <em>XATS</em></div></div>
+     <a class="cta" href="https://sonybots.com/" target="_blank" rel="noopener">ACCESS PLATFORM ↗</a>
+    </div>
+    <div class="links">
+     <a class="secondary" href="https://sonybots.com/" target="_blank" rel="noopener">OFFICIAL WEBSITE ↗</a>
+     <a class="secondary" href="https://xat.com/SONYBOTS" target="_blank" rel="noopener">XAT CHAT ↗</a>
+    </div>
+   </div>
+  </section>
+ </div>
+
+ <footer class="foot"><b>SONYBOTS</b> — ADVANCED BOT SYSTEM<br>DESIGNED FOR THE XAT COMMUNITY</footer>
+</div>
+</main>
+</body>
+</html>
