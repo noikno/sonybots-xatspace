@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>SONYBOTS | XatFrame</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#050506;color:#f5f5f5;font-family:Arial,Helvetica,sans-serif}
+body{padding:14px;background:radial-gradient(ellipse at 50% 0%,rgba(255,18,36,.17),transparent 48%),linear-gradient(135deg,#050506,#101013 55%,#050506)}
+.frame{max-width:900px;margin:0 auto;border:1px solid rgba(255,25,43,.75);border-radius:14px;overflow:hidden;background:#080809;box-shadow:0 0 28px rgba(255,0,25,.18)}
+.brand{padding:12px 18px 18px;text-align:center;background:linear-gradient(135deg,#080809,#151518,#080809);border-bottom:2px solid #f31327}
+.logo{display:block;width:min(100%,430px);height:auto;max-height:270px;object-fit:contain;margin:0 auto;filter:drop-shadow(0 0 12px rgba(255,0,30,.22))}
+.tagline{margin:8px 0 0;color:#e7e7e7;font-size:12px;letter-spacing:2px;font-weight:bold}
+.tagline b{color:#ff1424;padding:0 6px}
+.content{padding:22px;display:grid;gap:16px}
+.welcome{padding:20px;border:1px solid #333;border-left:3px solid #ff1424;border-radius:9px;background:linear-gradient(110deg,#121214,#09090a)}
+h1{font-size:22px;margin:0 0 8px;text-transform:uppercase;letter-spacing:1px}
+h1 span{color:#ff1424}
+p{color:#b8bbc2;line-height:1.6;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{padding:16px;border:1px solid #29292d;border-radius:9px;background:linear-gradient(145deg,#141416,#09090a);min-height:88px}
+.tile strong{display:block;color:#fff;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+.tile strong i{color:#ff1424;font-style:normal;margin-right:7px}
+.tile small{color:#9298a2;font-size:13px;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;text-decoration:none;color:white;border:1px solid #ff1424;border-radius:7px;padding:12px 18px;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;background:linear-gradient(180deg,#3b090e,#170609)}
+.btn:hover{background:#9e0612;box-shadow:0 0 15px rgba(255,0,30,.35)}
+.footer{text-align:center;padding:14px;border-top:1px solid #252529;color:#777;font-size:11px;letter-spacing:1.5px}
+@media(max-width:560px){body{padding:6px}.content{padding:12px}.grid{grid-template-columns:1fr}.brand{padding:8px}.logo{max-height:210px}.welcome{padding:16px}}
+</style>
+</head>
+<body>
+<main class="frame">
+<header class="brand">
+<img class="logo" src="sonybots_logo.png" alt="SONYBOTS official logo">
+<div class="tagline">BOTS <b>•</b> AUTOMATION <b>•</b> COMMANDS <b>•</b> SUPPORT</div>
+</header>
+<section class="content">
+<div class="welcome">
+<h1>Welcome to <span>SONYBOTS</span></h1>
+<p>Technology, commands, and automation for xat.com. Explore our features and get in touch to learn more.</p>
+</div>
+<div class="grid">
+<div class="tile"><strong><i>01</i> Bots</strong><small>Bots designed to help manage your chat and improve the room experience.</small></div>
+<div class="tile"><strong><i>02</i> Commands</strong><small>Tools and commands to customize your chat room.</small></div>
+<div class="tile"><strong><i>03</i> Automation</strong><small>Automated features for everyday tasks and routines.</small></div>
+<div class="tile"><strong><i>04</i> Support</strong><small>Help and information about SONYBOTS services.</small></div>
+</div>
+<nav class="actions" aria-label="SONYBOTS links">
+<a class="btn" href="https://sonybots.com/" target="_blank" rel="noopener">Official Website</a>
+<a class="btn" href="https://xat.com/" target="_blank" rel="noopener">xat.com</a>
+</nav>
+</section>
+<footer class="footer">© SONYBOTS · BOTS • AUTOMATION • COMMANDS • SUPPORT</footer>
+</main>
+</body>
+</html>
