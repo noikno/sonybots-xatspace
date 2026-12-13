@@ -3,121 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#050506">
 <title>SONYBOTS | XatFrame</title>
 <style>
 *{box-sizing:border-box}
-html,body{
-  margin:0;height:100%;
-  background:#050506;color:#f5f5f5;
-  font-family:Arial,Helvetica,sans-serif;
-}
+html,body{margin:0;height:100%;overflow:hidden;background:#050506;color:#f5f5f5;font-family:Arial,Helvetica,sans-serif}
 body{
-  min-height:100%;
   background:
-    radial-gradient(ellipse at 50% 0%,rgba(255,18,36,.2),transparent 52%),
-    linear-gradient(180deg,#050506,#101013 55%,#050506);
+    radial-gradient(ellipse at 12% 0%,rgba(255,18,36,.22),transparent 42%),
+    radial-gradient(ellipse at 88% 100%,rgba(255,18,36,.1),transparent 40%),
+    linear-gradient(135deg,#050506,#101013 55%,#050506);
 }
-/* Narrow side column for xat Xatframe */
+/* Xatframe sits BEHIND the chat. Keep content on the sides; leave center clear. */
+.stage{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:minmax(200px,260px) minmax(0,1fr) minmax(120px,180px);
+  gap:0;
+}
 .rail{
-  width:100%;
-  max-width:260px;
-  min-height:100%;
-  margin:0 auto;
-  display:flex;
-  flex-direction:column;
+  min-height:100vh;
+  display:flex;flex-direction:column;
   border-right:1px solid rgba(255,25,43,.55);
-  border-left:1px solid rgba(255,25,43,.55);
-  background:linear-gradient(180deg,#0a0a0c,#080809 40%,#0c0c0e);
-  box-shadow:inset 0 0 40px rgba(255,0,25,.08);
+  background:linear-gradient(180deg,rgba(8,8,10,.96),rgba(5,5,6,.92));
+  box-shadow:8px 0 28px rgba(0,0,0,.28);
+  padding:0;
+}
+.rail-right{
+  min-height:100vh;
+  border-left:1px solid rgba(255,25,43,.35);
+  background:linear-gradient(180deg,rgba(8,8,10,.7),rgba(5,5,6,.55));
+  padding:16px 10px;
+  display:flex;flex-direction:column;gap:10px;align-items:stretch;
+}
+.chat-clear{
+  /* Empty zone where xat draws the chat on top */
+  min-height:100vh;
+  pointer-events:none;
 }
 .brand{
-  padding:14px 12px 10px;
-  text-align:center;
+  padding:14px 12px 12px;text-align:center;
   border-bottom:2px solid #f31327;
   background:linear-gradient(180deg,#151518,#080809);
 }
 .logo{
-  display:block;width:100%;height:auto;
-  max-height:120px;object-fit:contain;margin:0 auto;
+  display:block;width:100%;height:auto;max-height:110px;object-fit:contain;margin:0 auto;
   filter:drop-shadow(0 0 10px rgba(255,0,30,.28));
 }
 .tagline{
-  margin:8px 0 0;color:#cfcfcf;font-size:9px;
-  letter-spacing:1.2px;font-weight:bold;line-height:1.45;
-  text-transform:uppercase;
+  margin:8px 0 0;color:#cfcfcf;font-size:9px;letter-spacing:1.1px;
+  font-weight:bold;line-height:1.4;text-transform:uppercase;
 }
 .tagline b{color:#ff1424}
-.content{
-  flex:1;
-  padding:12px 10px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
+.content{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:10px;overflow:auto}
 .welcome{
-  padding:12px 10px;
-  border:1px solid #333;
-  border-left:3px solid #ff1424;
-  border-radius:8px;
+  padding:12px 10px;border:1px solid #333;border-left:3px solid #ff1424;border-radius:8px;
   background:linear-gradient(110deg,#121214,#09090a);
 }
-h1{
-  font-size:14px;margin:0 0 6px;
-  text-transform:uppercase;letter-spacing:.6px;line-height:1.25;
-}
+h1{font-size:14px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.5px;line-height:1.25}
 h1 span{color:#ff1424}
 p{margin:0;color:#a8adb6;font-size:11px;line-height:1.45}
 .list{display:flex;flex-direction:column;gap:8px}
 .tile{
-  padding:10px 9px;
-  border:1px solid #29292d;
-  border-radius:8px;
+  padding:10px 9px;border:1px solid #29292d;border-radius:8px;
   background:linear-gradient(145deg,#141416,#09090a);
 }
-.tile strong{
-  display:block;color:#fff;font-size:11px;
-  text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;
-}
+.tile strong{display:block;color:#fff;font-size:11px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px}
 .tile strong i{color:#ff1424;font-style:normal;margin-right:5px}
 .tile small{display:block;color:#8b919c;font-size:10px;line-height:1.4}
-.actions{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.actions{display:flex;flex-direction:column;gap:7px}
 .btn{
   display:block;text-align:center;text-decoration:none;color:#fff;
   border:1px solid #ff1424;border-radius:7px;padding:10px 8px;
-  font-size:10px;font-weight:bold;letter-spacing:.8px;text-transform:uppercase;
+  font-size:10px;font-weight:bold;letter-spacing:.7px;text-transform:uppercase;
   background:linear-gradient(180deg,#3b090e,#170609);
 }
 .btn:hover{background:#9e0612;box-shadow:0 0 12px rgba(255,0,30,.35)}
-.footer{
-  margin-top:auto;text-align:center;padding:10px 8px;
-  border-top:1px solid #252529;color:#666;font-size:9px;letter-spacing:1px;
+.footer{margin-top:auto;text-align:center;padding:10px 8px;border-top:1px solid #252529;color:#666;font-size:9px;letter-spacing:1px}
+.pill{
+  border:1px solid rgba(255,25,43,.35);border-radius:8px;padding:10px 8px;
+  background:rgba(0,0,0,.25);color:#b8bbc2;font-size:10px;line-height:1.4;text-align:center;
+}
+.pill b{display:block;color:#ff8a93;margin-bottom:4px;letter-spacing:1px;text-transform:uppercase;font-size:9px}
+@media (max-width:720px){
+  .stage{grid-template-columns:1fr}
+  .chat-clear,.rail-right{display:none}
+  .rail{border-right:0;max-width:100%}
 }
 </style>
 </head>
 <body>
-<aside class="rail">
-  <header class="brand">
-    <img class="logo" src="sonybots_logo.png" alt="SONYBOTS official logo">
-    <div class="tagline">BOTS <b>•</b> AUTO <b>•</b> CMDS <b>•</b> SUPPORT</div>
-  </header>
-  <section class="content">
-    <div class="welcome">
-      <h1>Welcome to <span>SONYBOTS</span></h1>
-      <p>Technology, commands, and automation for xat.com.</p>
-    </div>
-    <div class="list">
-      <div class="tile"><strong><i>01</i> Bots</strong><small>Help manage your chat and room experience.</small></div>
-      <div class="tile"><strong><i>02</i> Commands</strong><small>Tools to customize your chat room.</small></div>
-      <div class="tile"><strong><i>03</i> Automation</strong><small>Automated features for daily routines.</small></div>
-      <div class="tile"><strong><i>04</i> Support</strong><small>Help and info about SONYBOTS.</small></div>
-    </div>
-    <nav class="actions" aria-label="SONYBOTS links">
-      <a class="btn" href="https://sonybots.com/" target="_blank" rel="noopener">Official Website</a>
-      <a class="btn" href="https://xat.com/" target="_blank" rel="noopener">xat.com</a>
-    </nav>
-  </section>
-  <footer class="footer">© SONYBOTS</footer>
-</aside>
+<div class="stage">
+  <aside class="rail">
+    <header class="brand">
+      <img class="logo" src="sonybots_logo.png" alt="SONYBOTS official logo">
+      <div class="tagline">BOTS <b>•</b> AUTO <b>•</b> CMDS <b>•</b> SUPPORT</div>
+    </header>
+    <section class="content">
+      <div class="welcome">
+        <h1>Welcome to <span>SONYBOTS</span></h1>
+        <p>Technology, commands, and automation for xat.com.</p>
+      </div>
+      <div class="list">
+        <div class="tile"><strong><i>01</i> Bots</strong><small>Help manage your chat and room experience.</small></div>
+        <div class="tile"><strong><i>02</i> Commands</strong><small>Tools to customize your chat room.</small></div>
+        <div class="tile"><strong><i>03</i> Automation</strong><small>Automated features for daily routines.</small></div>
+        <div class="tile"><strong><i>04</i> Support</strong><small>Help and info about SONYBOTS.</small></div>
+      </div>
+      <nav class="actions" aria-label="SONYBOTS links">
+        <a class="btn" href="https://sonybots.com/" target="_blank" rel="noopener">Official Website</a>
+        <a class="btn" href="https://xat.com/botsony" target="_blank" rel="noopener">Open BotSony</a>
+      </nav>
+    </section>
+    <footer class="footer">© SONYBOTS</footer>
+  </aside>
+
+  <div class="chat-clear" aria-hidden="true"></div>
+
+  <aside class="rail-right" aria-label="Side info">
+    <div class="pill"><b>Panel</b>sonybots.com</div>
+    <div class="pill"><b>Chat</b>xat.com/botsony</div>
+    <div class="pill"><b>Status</b>ONLINE</div>
+  </aside>
+</div>
 </body>
 </html>
